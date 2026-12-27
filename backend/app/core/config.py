@@ -38,6 +38,15 @@ class Settings(BaseSettings):
     upload_dir: Path = ROOT_DIR / "storage" / "uploads"
     gradcam_dir: Path = ROOT_DIR / "storage" / "gradcam"
     model_dir: Path = ROOT_DIR / "storage" / "models"
+    evaluation_dir: Path = ROOT_DIR / "evaluation"
+
+    # Inference & upload safety settings
+    max_upload_size_mb: int = 10
+    disease_model_arch: str = "mobilenet_v3_small"
+
+    @property
+    def max_upload_size_bytes(self) -> int:
+        return self.max_upload_size_mb * 1024 * 1024
 
     @property
     def cors_origin_list(self) -> List[str]:

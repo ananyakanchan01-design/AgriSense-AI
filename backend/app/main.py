@@ -1,20 +1,40 @@
+"""FastAPI application entry point for AgriSense AI."""
+
+from __future__ import annotations
+
+import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from backend.app.api.routes import crop, disease, health, models, predictions
 from backend.app.core.config import get_settings
-from backend.app.routes.health import router as health_router
+from backend.app.core.logging import configure_logging
+from backend.app.database import models as db_models  # noqa: F401
+from backend.app.database.session import Base, engine
+from backend.app.ml.model_loader import get_model_registry
 from backend.app.schemas.health import RootResponse
 
 settings = get_settings()
+configure_logging(settings.log_level)
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Ensure runtime storage directories exist on startup.
+    # Ensure runtime storage directories exist
     for path in (settings.storage_dir, settings.upload_dir, settings.gradcam_dir, settings.model_dir):
         path.mkdir(parents=True, exist_ok=True)
+
+    # Create ORM tables cleanly if they do not exist yet (dev SQLite / initial Postgres)
+    Base.metadata.create_all(bind=engine)
+
+    # Load real ML models ONCE at startup (safe singleton; never mocks missing artifacts)
+    registry = get_model_registry()
+    registry.load_all(force=True)
+    logger.info("Startup complete. Models loaded: %s", registry.models_loaded_flags())
     yield
 
 
@@ -22,9 +42,11 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description=(
-        "Multimodal Smart Agriculture & Crop Intelligence Platform API. "
-        "Day 1 skeleton: real health & configuration endpoints only. "
-        "ML models, authentication, weather risk, and RAG endpoints will be added in upcoming milestones."
+        "Multimodal Smart Agriculture & Crop Intelligence Platform API.\n\n"
+        "- **Crop Recommendation**: Real trained Random Forest model (`crop_rec_v1`) with persisted prediction history.\n"
+        "- **Disease Detection & Grad-CAM**: Real PyTorch CNN inference & forward/backward Grad-CAM hooks "
+        "(returns truthful `503 Service Unavailable` when no trained checkpoint or PyTorch runtime is installed).\n"
+        "- **Models & Evaluation**: Live model readiness and real measured metrics served from disk."
     ),
     lifespan=lifespan,
 )
@@ -33,22 +55,40 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
-# Mount health at both /health (Prompt 1 spec) and /api/v1/health
-app.include_router(health_router)
-app.include_router(health_router, prefix=settings.api_v1_prefix)
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(_: Request, exc: Exception) -> JSONResponse:
+    """Log internally without exposing stack traces or secrets to API clients."""
+    logger.exception("Unhandled server exception: %s", type(exc).__name__)
+    return JSONResponse(
+        status_code=500,
+        content={"success": False, "error": "internal_server_error", "detail": "An unexpected server error occurred."},
+    )
 
 
-@app.get("/", response_model=RootResponse, tags=["System"])
+# Backwards-compatible unprefixed /health alias for Day 1 frontend & tests
+app.include_router(health.router)
+
+# Versioned v1 API routes
+api_v1 = settings.api_v1_prefix
+app.include_router(health.router, prefix=api_v1)
+app.include_router(models.router, prefix=api_v1)
+app.include_router(crop.router, prefix=api_v1)
+app.include_router(disease.router, prefix=api_v1)
+app.include_router(predictions.router, prefix=api_v1)
+
+
+@app.get("/", response_model=RootResponse, tags=["System"], summary="API root metadata")
 def root() -> RootResponse:
     return RootResponse(
         app_name=settings.app_name,
         version=settings.app_version,
         docs_url="/docs",
-        health_url="/health",
-        api_v1_prefix=settings.api_v1_prefix,
-        note="Experimental decision-support platform (Day 1 setup). No models trained yet.",
+        health_url=f"{api_v1}/health",
+        api_v1_prefix=api_v1,
+        note="Experimental decision-support platform. Predictions require field verification.",
     )

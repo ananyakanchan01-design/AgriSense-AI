@@ -10,17 +10,19 @@ def test_root_endpoint() -> None:
     assert response.status_code == 200
     data = response.json()
     assert data["app_name"] == "AgriSense AI"
-    assert data["health_url"] == "/health"
+    assert data["health_url"] == "/api/v1/health"
     assert data["docs_url"] == "/docs"
 
 
 def test_health_endpoint_truthful_status() -> None:
-    response = client.get("/health")
+    with TestClient(app) as tc:
+        response = tc.get("/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
     assert data["database_connected"] is True
-    assert all(loaded is False for loaded in data["models_loaded"].values())
+    assert data["models_loaded"]["crop_recommendation"] is True
+    assert data["models_loaded"]["disease_detection"] is False
 
 
 def test_health_v1_endpoint() -> None:
