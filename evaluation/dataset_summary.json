@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-27T11:28:19.040735+00:00",
+  "crop_recommendation": {
+    "present": true,
+    "path": "datasets/raw/Crop_recommendation.csv",
+    "rows": 2200,
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall",
+      "label"
+    ],
+    "dtypes": {
+      "N": "int64",
+      "P": "int64",
+      "K": "int64",
+      "temperature": "float64",
+      "humidity": "float64",
+      "ph": "float64",
+      "rainfall": "float64",
+      "label": "str"
+    },
+    "target_column": "label",
+    "feature_columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall"
+    ],
+    "missing_values": {
+      "N": 0,
+      "P": 0,
+      "K": 0,
+      "temperature": 0,
+      "humidity": 0,
+      "ph": 0,
+      "rainfall": 0,
+      "label": 0
+    },
+    "duplicate_rows": 0,
+    "num_classes": 22,
+    "class_counts": {
+      "apple": 100,
+      "banana": 100,
+      "blackgram": 100,
+      "chickpea": 100,
+      "coconut": 100,
+      "coffee": 100,
+      "cotton": 100,
+      "grapes": 100,
+      "jute": 100,
+      "kidneybeans": 100,
+      "lentil": 100,
+      "maize": 100,
+      "mango": 100,
+      "mothbeans": 100,
+      "mungbean": 100,
+      "muskmelon": 100,
+      "orange": 100,
+      "papaya": 100,
+      "pigeonpeas": 100,
+      "pomegranate": 100,
+      "rice": 100,
+      "watermelon": 100
+    },
+    "numeric_summary": {
+      "N": {
+        "min": 0.0,
+        "mean": 50.5518,
+        "median": 37.0,
+        "std": 36.9173,
+        "max": 140.0
+      },
+      "P": {
+        "min": 5.0,
+        "mean": 53.3627,
+        "median": 51.0,
+        "std": 32.9859,
+        "max": 145.0
+      },
+      "K": {
+        "min": 5.0,
+        "mean": 48.1491,
+        "median": 32.0,
+        "std": 50.6479,
+        "max": 205.0
+      },
+      "temperature": {
+        "min": 8.8257,
+        "mean": 25.6162,
+        "median": 25.5987,
+        "std": 5.0637,
+        "max": 43.6755
+      },
+      "humidity": {
+        "min": 14.258,
+        "mean": 71.4818,
+        "median": 80.4731,
+        "std": 22.2638,
+        "max": 99.9819
+      },
+      "ph": {
+        "min": 3.5048,
+        "mean": 6.4695,
+        "median": 6.425,
+        "std": 0.7739,
+        "max": 9.9351
+      },
+      "rainfall": {
+        "min": 20.2113,
+        "mean": 103.4637,
+        "median": 94.8676,
+        "std": 54.9584,
+        "max": 298.5601
+      }
+    }
+  },
+  "plantvillage": {
+    "present": false,
+    "path": "/Users/macsolution/Documents/AgriSense-AI/datasets/raw/plantvillage"
+  }
+}
