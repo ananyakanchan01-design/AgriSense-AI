@@ -1,0 +1,18 @@
+# AgriSense AI — ML / DL Training Dependencies (Week 1+)
+# Install in Google Colab (recommended for GPU CNN training) or a separate ML env.
+# Do NOT install PyTorch/CUDA on low-RAM CPU-only laptops unless doing CPU inference.
+
+torch>=2.3.0
+torchvision>=0.18.0
+scikit-learn>=1.5.0
+xgboost>=2.1.0
+pandas>=2.2.0
+numpy>=1.26.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+shap>=0.46.0
+pillow>=10.4.0
+joblib>=1.4.0
+# RAG / NLP (Week 3)
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
