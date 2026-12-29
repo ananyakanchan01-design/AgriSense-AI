@@ -106,7 +106,7 @@ class ModelRegistry:
             self.disease_status = ModelEntryStatus(
                 available=True,
                 model_name=predictor.arch,
-                model_version=str(predictor.config.get("trained_at_utc", "disease_v1")),
+                model_version=str(getattr(predictor, "model_version", None) or predictor.config.get("trained_at_utc", "disease_v1")),
                 artifact_path=str(ckpt_path),
                 error=None,
                 extra={

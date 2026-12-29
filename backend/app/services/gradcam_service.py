@@ -104,6 +104,10 @@ def compute_gradcam_for_model(
             class_idx = int(torch.argmax(probs).item())
         else:
             class_idx = int(target_class_idx)
+            if class_idx < 0 or class_idx >= int(probs.shape[0]):
+                raise ValueError(
+                    f"target_class_idx={class_idx} is out of range for model with {int(probs.shape[0])} classes."
+                )
         confidence = float(probs[class_idx].item())
 
         score = logits[0, class_idx]
