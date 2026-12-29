@@ -33,6 +33,10 @@ class Settings(BaseSettings):
 
     weather_api_url: str = "https://api.open-meteo.com/v1/forecast"
     weather_archive_url: str = "https://archive-api.open-meteo.com/v1/archive"
+    weather_geocoding_url: str = "https://geocoding-api.open-meteo.com/v1/search"
+    weather_timeout_seconds: float = 10.0
+    weather_cache_ttl_seconds: int = 300
+    weather_snapshot_retention_days: int = 30
 
     storage_dir: Path = ROOT_DIR / "storage"
     upload_dir: Path = ROOT_DIR / "storage" / "uploads"

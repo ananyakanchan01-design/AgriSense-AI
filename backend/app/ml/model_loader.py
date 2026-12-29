@@ -141,7 +141,7 @@ class ModelRegistry:
         return {
             "disease_detection": self.disease_status.available,
             "crop_recommendation": self.crop_status.available,
-            "weather_risk_rules": False,
+            "weather_risk_rules": True,
             "rag_assistant": False,
         }
 

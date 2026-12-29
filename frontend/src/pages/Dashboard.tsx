@@ -280,15 +280,18 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-dashed border-[#cfdcd4] p-3.5">
+              <Link
+                to="/weather"
+                className="block rounded-xl border border-[#e3eae5] bg-sage-50/70 p-3.5 transition hover:border-forest-500"
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-stone-700">Weather Intelligence</span>
-                  <StatusBadge tone="neutral">Day 6</StatusBadge>
+                  <span className="text-sm font-medium text-stone-900">Weather Intelligence</span>
+                  <StatusBadge tone="green">Active</StatusBadge>
                 </div>
-                <p className="mt-1 text-xs text-stone-500">
-                  Planned Open-Meteo weather feeds and agricultural risk alerts.
+                <p className="mt-1 text-xs text-stone-600">
+                  Live Open-Meteo weather, 7-day forecast &amp; rule-based risk alerts.
                 </p>
-              </div>
+              </Link>
             </div>
           </div>
 

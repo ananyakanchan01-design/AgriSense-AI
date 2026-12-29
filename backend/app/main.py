@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app.api.routes import crop, disease, health, models, predictions
+from backend.app.api.routes import crop, disease, health, models, predictions, weather
 from backend.app.core.config import get_settings
 from backend.app.core.logging import configure_logging
 from backend.app.database import models as db_models  # noqa: F401
@@ -80,6 +80,7 @@ app.include_router(models.router, prefix=api_v1)
 app.include_router(crop.router, prefix=api_v1)
 app.include_router(disease.router, prefix=api_v1)
 app.include_router(predictions.router, prefix=api_v1)
+app.include_router(weather.router, prefix=api_v1)
 
 
 @app.get("/", response_model=RootResponse, tags=["System"], summary="API root metadata")

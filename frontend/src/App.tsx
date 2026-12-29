@@ -6,6 +6,7 @@ import DiseaseDetection from "./pages/DiseaseDetection";
 import ModelPerformance from "./pages/ModelPerformance";
 import PredictionHistory from "./pages/PredictionHistory";
 import Settings from "./pages/Settings";
+import WeatherPage from "./pages/WeatherPage";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/disease-detection" element={<DiseaseDetection />} />
         <Route path="/crop-recommendation" element={<CropRecommendation />} />
+        <Route path="/weather" element={<WeatherPage />} />
         <Route path="/prediction-history" element={<PredictionHistory />} />
         <Route path="/model-performance" element={<ModelPerformance />} />
         <Route path="/settings" element={<Settings />} />
