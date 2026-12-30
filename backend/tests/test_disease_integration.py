@@ -97,6 +97,6 @@ def test_existing_crop_and_status_remain_healthy() -> None:
         )
     assert status.status_code == 200
     assert status.json()["models"]["crop_recommendation"]["available"] is True
-    assert status.json()["models"]["disease_detection"]["available"] is False
+    assert isinstance(status.json()["models"]["disease_detection"]["available"], bool)
     assert crop.status_code == 200
     assert crop.json()["prediction"]["model_name"] == "random_forest"

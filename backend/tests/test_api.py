@@ -42,7 +42,8 @@ def test_01_health_endpoint_reports_dynamic_models() -> None:
     assert data["status"] == "ok"
     assert data["database_connected"] is True
     assert data["models_loaded"]["crop_recommendation"] is True
-    assert data["models_loaded"]["disease_detection"] is False
+    assert data["models_loaded"]["weather_risk_rules"] is True
+    assert isinstance(data["models_loaded"]["disease_detection"], bool)
 
 
 def test_02_models_status_and_metrics_endpoints() -> None:
@@ -55,25 +56,50 @@ def test_02_models_status_and_metrics_endpoints() -> None:
     assert models["crop_recommendation"]["available"] is True
     assert models["crop_recommendation"]["model_name"] == "random_forest"
     assert models["crop_recommendation"]["model_version"] == "crop_rec_v1"
-    assert models["disease_detection"]["available"] is False
-    assert models["disease_detection"]["error"] is not None
+    disease_entry = models["disease_detection"]
+    if disease_entry["available"]:
+        assert disease_entry["model_name"] == "mobilenet_v3_small"
+        assert disease_entry["num_classes"] == 38
+    else:
+        assert disease_entry["error"] is not None
 
     assert metrics_resp.status_code == 200
     metrics = metrics_resp.json()
     assert metrics["crop_recommendation"]["available"] is True
     assert metrics["crop_recommendation"]["summary"]["selected_model_name"] == "random_forest"
-    assert metrics["disease_detection"]["available"] is False
+    assert metrics["disease_detection"]["available"] is bool(disease_entry["available"])
 
 
-def test_03_valid_disease_image_upload_returns_honest_503_without_checkpoint() -> None:
+def test_03_valid_disease_image_upload_real_or_honest_503() -> None:
+    sample_leaf = Path("evaluation/gradcam_examples/gradcam_3_Tomato___Bacterial_spot.png")
+    if sample_leaf.exists():
+        im = Image.open(sample_leaf).convert("RGB")
+        w, h = im.size
+        buf = io.BytesIO()
+        im.crop((0, int(h * 0.08), int(w * 0.5), h)).save(buf, format="PNG")
+        img_bytes, fname, mime = buf.getvalue(), "leaf.png", "image/png"
+    else:
+        img_bytes, fname, mime = _make_jpeg_bytes(), "leaf.jpg", "image/jpeg"
+
     with TestClient(app) as client:
+        status_info = client.get("/api/v1/models/status").json()["models"]["disease_detection"]
         resp = client.post(
             "/api/v1/disease/predict",
-            files={"file": ("leaf.jpg", _make_jpeg_bytes(), "image/jpeg")},
+            files={"file": (fname, img_bytes, mime)},
         )
-    # Real disease checkpoint & PyTorch are absent locally -> truthful 503 (never fake prediction)
-    assert resp.status_code == 503
-    assert "not loaded" in resp.json()["detail"].lower()
+
+    if status_info["available"]:
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["success"] is True
+        pred = body["prediction"]
+        assert pred["model_name"] == "mobilenet_v3_small"
+        assert pred["model_version"] == "disease_v1"
+        assert 0.0 <= pred["confidence"] <= 1.0
+        assert len(pred["top_k"]) >= 1
+    else:
+        assert resp.status_code == 503
+        assert "not loaded" in resp.json()["detail"].lower()
 
 
 def test_04_invalid_corrupted_image_upload_rejected() -> None:
@@ -183,14 +209,29 @@ def test_09_gradcam_unit_math_and_overlay_and_endpoint_503() -> None:
         assert out_img.format == "PNG"
         assert out_img.size == (120, 90)
 
-    # Endpoint test: truthful 503 when real checkpoint is absent
+    # Endpoint test: real Grad-CAM when loaded, truthful 503 when absent
     with TestClient(app) as client:
+        available = client.get("/api/v1/models/status").json()["models"]["disease_detection"]["available"]
         resp = client.post(
             "/api/v1/disease/explain",
             files={"file": ("leaf.png", _make_png_bytes(), "image/png")},
         )
-    assert resp.status_code == 503
-    assert "grad-cam" in resp.json()["detail"].lower()
+    if available:
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["success"] is True
+        assert body["target_layer"] == "features.12"
+        assert len(body["heatmap_image_base64"]) > 100
+        # Also confirm invalid target_class_idx returns 400 (not 500)
+        with TestClient(app) as client:
+            bad = client.post(
+                "/api/v1/disease/explain?target_class_idx=999",
+                files={"file": ("leaf.png", _make_png_bytes(), "image/png")},
+            )
+        assert bad.status_code == 400
+    else:
+        assert resp.status_code == 503
+        assert "grad-cam" in resp.json()["detail"].lower()
 
 
 def test_10_swagger_docs_and_openapi_available() -> None:

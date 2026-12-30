@@ -276,20 +276,67 @@ export default function ModelPerformance() {
 
       {/* Disease detection metrics status */}
       <section className="card-surface p-6">
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-          <div>
-            <h3 className="text-base font-semibold text-stone-900">
-              Disease Detection Evaluation Metrics
-            </h3>
-            <p className="mt-1 text-sm text-stone-600">
-              {data?.disease_detection.available
-                ? `${Object.keys(data.disease_detection.reports).length} real evaluation report(s) loaded.`
-                : data?.disease_detection.note ||
+        {data?.disease_detection.available &&
+        typeof data.disease_detection.reports["mobilenet_v3_small_evaluation_metrics"] === "object" &&
+        data.disease_detection.reports["mobilenet_v3_small_evaluation_metrics"] !== null ? (
+          (() => {
+            const d = data.disease_detection.reports["mobilenet_v3_small_evaluation_metrics"] as Record<string, unknown>;
+            const num = (k: string) => (typeof d[k] === "number" ? (d[k] as number) : null);
+            return (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-semibold text-stone-900">
+                      Disease Detection — Held-Out Test Set ({String(d.arch ?? "mobilenet_v3_small")})
+                    </h3>
+                    <p className="text-xs text-stone-500">
+                      Version: {String(d.model_version ?? "disease_v1")} · Test samples:{" "}
+                      {String(d.test_samples ?? "—")} · Size: {String(d.model_size_mb ?? "—")} MB ·
+                      Inference: {String(d.inference_ms_per_image ?? "—")} ms/image ({String(d.device_used ?? "cuda")})
+                    </p>
+                  </div>
+                  <StatusBadge tone="green">Real Trained Model</StatusBadge>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {[
+                    { label: "Test Accuracy", val: num("accuracy") },
+                    { label: "Precision (Macro)", val: num("precision_macro") },
+                    { label: "Recall (Macro)", val: num("recall_macro") },
+                    { label: "Macro F1", val: num("f1_macro") },
+                    { label: "Weighted F1", val: num("f1_weighted") },
+                  ].map((m) => (
+                    <div key={m.label} className="rounded-xl border border-[#e3eae5] bg-sage-50/70 p-4">
+                      <p className="text-xs font-medium text-stone-500">{m.label}</p>
+                      <p className="mt-1.5 text-2xl font-semibold text-forest-900">
+                        {formatScore(m.val, 4)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {typeof d.note === "string" && (
+                  <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                    {d.note}
+                  </p>
+                )}
+              </div>
+            );
+          })()
+        ) : (
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+            <div>
+              <h3 className="text-base font-semibold text-stone-900">
+                Disease Detection Evaluation Metrics
+              </h3>
+              <p className="mt-1 text-sm text-stone-600">
+                {data?.disease_detection.note ||
                   "No real disease detection metrics exist yet. Train the PlantVillage CNN on Google Colab and save evaluation JSONs into evaluation/disease_metrics/."}
-            </p>
+              </p>
+            </div>
           </div>
-        </div>
+        )}
       </section>
     </div>
   );

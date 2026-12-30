@@ -22,7 +22,8 @@ def test_health_endpoint_truthful_status() -> None:
     assert data["status"] == "ok"
     assert data["database_connected"] is True
     assert data["models_loaded"]["crop_recommendation"] is True
-    assert data["models_loaded"]["disease_detection"] is False
+    assert data["models_loaded"]["weather_risk_rules"] is True
+    assert isinstance(data["models_loaded"]["disease_detection"], bool)
 
 
 def test_health_v1_endpoint() -> None:
