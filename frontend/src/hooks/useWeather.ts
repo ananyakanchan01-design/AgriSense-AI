@@ -1,15 +1,16 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { parseApiError } from "../api/client";
+import { useSelectedLocation } from "../context/LocationContext";
 import { getWeatherSummary, searchLocations } from "../services/weatherService";
 import type { GeocodeLocation, WeatherSummaryResponse } from "../types/weather";
 
 export function useWeather() {
+  const { location: selectedLocation, setLocation: setGlobalLocation } = useSelectedLocation();
   const [results, setResults] = useState<GeocodeLocation[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  const [selectedLocation, setSelectedLocation] = useState<GeocodeLocation | null>(null);
   const [summary, setSummary] = useState<WeatherSummaryResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,14 +35,11 @@ export function useWeather() {
     }
   }, []);
 
-  const loadForLocation = useCallback(async (loc: GeocodeLocation) => {
-    setSelectedLocation(loc);
-    setResults([]);
-    setHasSearched(false);
+  const loadCoords = useCallback(async (lat: number, lon: number) => {
     setLoading(true);
     setError(null);
     try {
-      const resp = await getWeatherSummary(loc.latitude, loc.longitude);
+      const resp = await getWeatherSummary(lat, lon);
       setSummary(resp);
     } catch (err) {
       setSummary(null);
@@ -51,10 +49,27 @@ export function useWeather() {
     }
   }, []);
 
+  const loadForLocation = useCallback(
+    async (loc: GeocodeLocation) => {
+      setGlobalLocation(loc);
+      setResults([]);
+      setHasSearched(false);
+      await loadCoords(loc.latitude, loc.longitude);
+    },
+    [setGlobalLocation, loadCoords]
+  );
+
+  // Sync automatically if a shared location was already chosen on this browser
+  useEffect(() => {
+    if (selectedLocation && !summary && !loading && !error) {
+      void loadCoords(selectedLocation.latitude, selectedLocation.longitude);
+    }
+  }, [selectedLocation, summary, loading, error, loadCoords]);
+
   const refresh = useCallback(async () => {
     if (!selectedLocation) return;
-    await loadForLocation(selectedLocation);
-  }, [selectedLocation, loadForLocation]);
+    await loadCoords(selectedLocation.latitude, selectedLocation.longitude);
+  }, [selectedLocation, loadCoords]);
 
   return {
     results,

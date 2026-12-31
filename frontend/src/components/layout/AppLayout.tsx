@@ -23,7 +23,7 @@ const NAV_ITEMS = [
   { to: "/assistant", label: "AI Assistant", icon: BookOpenCheck, end: false },
   { to: "/prediction-history", label: "Prediction History", icon: History, end: false },
   { to: "/model-performance", label: "Model Performance", icon: BarChart3, end: false },
-  { to: "/settings", label: "Settings", icon: Settings, end: false },
+  { to: "/settings", label: "Profile & Settings", icon: Settings, end: false },
 ];
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
