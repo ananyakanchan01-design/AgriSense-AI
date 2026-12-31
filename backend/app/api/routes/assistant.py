@@ -2,6 +2,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
+from backend.app.core.rate_limit import enforce_rate_limit
 from backend.app.schemas.assistant import (
     AssistantChatRequest,
     AssistantChatResponse,
@@ -40,7 +41,12 @@ def assistant_sources(rag: RAGService = Depends(get_rag_service)) -> AssistantSo
     return AssistantSourcesResponse(count=len(entries), sources=entries)
 
 
-@router.post("/chat", response_model=AssistantChatResponse, summary="Ask a grounded agricultural question")
+@router.post(
+    "/chat",
+    response_model=AssistantChatResponse,
+    summary="Ask a grounded agricultural question",
+    dependencies=[Depends(enforce_rate_limit)],
+)
 def assistant_chat(
     payload: AssistantChatRequest,
     rag: RAGService = Depends(get_rag_service),

@@ -48,6 +48,19 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 10
     disease_model_arch: str = "mobilenet_v3_small"
 
+    # Security & production settings
+    rate_limit_enabled: bool = True
+    rate_limit_per_minute: int = 60
+    enable_api_docs: bool = True
+    debug: bool = False
+
+    def is_production(self) -> bool:
+        return self.app_env.strip().lower() == "production"
+
+    def has_weak_jwt_secret(self) -> bool:
+        sec = self.jwt_secret_key.strip().lower()
+        return len(sec) < 24 or sec.startswith("change-me") or sec.startswith("dev-only")
+
     @property
     def max_upload_size_bytes(self) -> int:
         return self.max_upload_size_mb * 1024 * 1024

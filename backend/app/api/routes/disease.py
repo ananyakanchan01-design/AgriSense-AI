@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, File, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from backend.app.core.config import Settings, get_settings
+from backend.app.core.rate_limit import enforce_rate_limit
 from backend.app.database.session import get_db
 from backend.app.ml.model_loader import ModelRegistry, get_model_registry
 from backend.app.schemas.disease import DiseaseExplainResponse, DiseasePredictResponse
@@ -16,6 +17,7 @@ router = APIRouter(prefix="/disease", tags=["Disease Detection"])
     "/predict",
     response_model=DiseasePredictResponse,
     summary="Predict crop leaf disease from an uploaded JPEG/PNG image",
+    dependencies=[Depends(enforce_rate_limit)],
 )
 async def predict_disease(
     file: UploadFile = File(..., description="Plant leaf image (JPEG or PNG)."),
@@ -36,6 +38,7 @@ async def predict_disease(
     "/explain",
     response_model=DiseaseExplainResponse,
     summary="Generate Grad-CAM explanation overlay for a leaf image",
+    dependencies=[Depends(enforce_rate_limit)],
 )
 async def explain_disease(
     file: UploadFile = File(..., description="Plant leaf image (JPEG or PNG)."),

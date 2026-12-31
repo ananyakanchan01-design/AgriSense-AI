@@ -46,7 +46,7 @@ def run_crop_recommendation(
     try:
         result = registry.crop_recommender.predict(features, top_k=payload.top_k)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from exc
     except Exception as exc:
         logger.exception("Unexpected error during crop recommendation inference.")
         raise HTTPException(

@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from backend.app.core.rate_limit import enforce_rate_limit
 from backend.app.database.session import get_db
 from backend.app.ml.model_loader import ModelRegistry, get_model_registry
 from backend.app.schemas.crop import CropRecommendRequest, CropRecommendResponse
@@ -13,6 +14,7 @@ router = APIRouter(prefix="/crop", tags=["Crop Recommendation"])
     "/recommend",
     response_model=CropRecommendResponse,
     summary="Recommend suitable crops from soil and weather inputs",
+    dependencies=[Depends(enforce_rate_limit)],
 )
 def recommend_crop(
     payload: CropRecommendRequest,
