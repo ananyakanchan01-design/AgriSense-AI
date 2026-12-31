@@ -1,0 +1,28 @@
+Title: Integrated Pest Management (IPM) — Cultural, Mechanical, and Biological Controls
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: pest_management
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Integrated Pest Management (IPM) combines cultural, mechanical, biological, and targeted chemical tools harmoniously to keep pest populations below Economic Threshold Levels (ETL) while reducing risks to human health, beneficial insects, and the environment.
+
+Cultural practices modify normal farm operations to make conditions less favorable for pests:
+- Deep summer ploughing exposes hidden eggs, pupae, and overwintering pests to sunlight and predatory birds.
+- Field sanitation removes infested crop residues, weeds, and debris and trims field bunds.
+- Crop rotation and intercropping break pest life cycles and diversify the field ecosystem.
+- Adjusting planting dates can help avoid peak migration windows for major pests.
+- Balanced nutrient and water management prevents excessive lush growth (over-application of nitrogen attracts sucking pests) and water stress.
+- Resistant or tolerant varieties provide built-in protection against key pests and diseases.
+
+Mechanical and physical practices:
+- Hand-picking and destroying egg masses, gregarious larvae, or visibly infested plant parts early.
+- Monitoring and trapping with light traps, pheromone traps, and yellow or blue sticky traps for whiteflies, aphids, and thrips.
+- Installing T-shaped bird perches in fields to encourage predatory birds that feed on larvae.
+- Mulching to suppress weeds and reduce splash-borne spread of some soil pathogens.
+
+Biological control:
+- Conservation protects naturally occurring beneficial predators, parasitoids, and pollinators by avoiding unnecessary broad-spectrum sprays and maintaining flowering border plants.
+- Augmentation uses beneficial organisms such as Trichogramma egg parasitoids, ladybird beetles, green lacewings, spiders, entomopathogenic fungi (Beauveria bassiana, Metarhizium), Bacillus thuringiensis (Bt), and viral biocontrol formulations where recommended.
+
+In the IPM hierarchy, chemical pesticides are used only as a last resort when pest populations cross established Economic Threshold Levels (ETL) and non-chemical methods are insufficient. Consult certified local extension guidance before selecting any pesticide product or dosage.

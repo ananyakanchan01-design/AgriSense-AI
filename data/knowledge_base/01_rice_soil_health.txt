@@ -1,0 +1,25 @@
+Title: Rice Soil Preparation, Organic Matter, and Problem Soil Management
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: soil_health
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Clay or clay-loam soils with strong water-retention capacity and good organic matter content are preferred for rice (paddy) cultivation. Optimum soil pH for rice generally ranges between 5.5 and 6.5.
+
+Main field preparation begins with summer ploughing to reduce water requirements during initial land preparation. Flooding the field one to two days before ploughing helps soak the soil, maintaining roughly 2.5 cm of water during puddling. Well-levelled lowlands support uniform water and nutrient distribution in both conventional transplanting and the System of Rice Intensification (SRI).
+
+Organic matter improves soil physical structure, aeration, infiltration in heavy soils, and water-holding capacity in lighter soils. It supports beneficial soil microbes, raises cation exchange capacity (CEC), supplies slow-release nitrogen, phosphorus, and sulfur, regulates soil temperature, and buffers against residues. Under submerged paddy conditions, decomposing organic matter contributes ammonium nitrogen for crop uptake.
+
+Before planting rice, soil health can be improved using:
+- Green manuring crops such as Daincha (Sesbania aculeata) or Sunhemp (Crotalaria juncea), incorporated into the soil before transplanting to add biological nitrogen.
+- Green leaf manures (such as Gliricidia sepium, Pongamia pinnata, or neem leaves) incorporated 10 to 15 days before transplanting.
+- Well-decomposed farmyard manure (FYM), compost, or pressmud to build organic carbon and nursery soil structure.
+
+For problem soils, TNAU advises soil-test-based remediation:
+- Fluffy paddy soils benefit from compaction using a stone roller or stone-filled drum at friable moisture content.
+- Sodic soils (pH above 8.5) require soil-test-based gypsum application, drainage to leach excess salts, green leaf manure, and appropriate zinc management.
+- Saline soils (EC above 4 dS/m) require drainage channels to remove salts alongside organic amendments.
+- Acid soils require lime application guided by local soil test results.
+
+Always confirm exact amendment quantities with a recent local soil test report and agricultural extension officer.

@@ -1,0 +1,26 @@
+Title: Common Tomato Foliar Diseases — Symptoms and Non-Chemical Management Overview
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: crop_diseases
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Yellowing leaves and leaf spots in tomato plants can arise from multiple causes including fungal disease, bacterial infection, viral infection, or nutrient deficiency. Confirm symptoms carefully before choosing any intervention.
+
+Early Blight of Tomato (fungus: Alternaria solani):
+- Leaves develop brown to black spots with concentric rings creating a bull's-eye pattern, frequently surrounded by a yellow margin.
+- Severe infection causes leaves to dry and drop, leading to defoliation.
+- Fruits can show brown leathery concentric lesions near the calyx or stem attachment.
+- Warm, humid weather (around 24 to 29 degrees Celsius), rain, and prolonged leaf wetness favor early blight.
+- Cultural management focuses on removing and destroying infected crop debris, rotating away from solanaceous crops, and using healthy or treated seed.
+
+Bacterial Leaf Spot of Tomato (bacterium: Xanthomonas axonopodis pv. vesicatoria):
+- Leaves show small, brown, water-soaked circular spots surrounded by a distinct yellow halo, often leading to heavy defoliation of older leaves.
+- Fruits can show water-soaked lesions that turn irregular, light-brown, and scabby.
+- Moist weather, splattering rain, high humidity, and persistent dew favor bacterial spread.
+- Prevention relies on disease-free seed, careful field sanitation, and removing infected debris.
+
+Tomato Leaf Curl Virus (TLCV):
+- When yellowing occurs alongside upward leaf curling, puckering, and stunted growth, check for viral infection transmitted by whiteflies.
+
+For any chemical fungicide or bactericide selection, exact dosage, waiting period, and safety precautions, consult a local Krishi Vigyan Kendra (KVK), TNAU extension officer, or official registered product label. Do not apply treatments blindly based solely on yellow foliage.

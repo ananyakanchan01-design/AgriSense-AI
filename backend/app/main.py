@@ -9,13 +9,14 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app.api.routes import crop, disease, health, models, predictions, weather
+from backend.app.api.routes import assistant, crop, disease, health, models, predictions, weather
 from backend.app.core.config import get_settings
 from backend.app.core.logging import configure_logging
 from backend.app.database import models as db_models  # noqa: F401
 from backend.app.database.session import Base, engine
 from backend.app.ml.model_loader import get_model_registry
 from backend.app.schemas.health import RootResponse
+from backend.rag.rag_service import get_rag_service
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -34,6 +35,9 @@ async def lifespan(_: FastAPI):
     # Load real ML models ONCE at startup (safe singleton; never mocks missing artifacts)
     registry = get_model_registry()
     registry.load_all(force=True)
+    # Load local FAISS RAG index if built
+    rag_service = get_rag_service()
+    rag_service.load_index()
     logger.info("Startup complete. Models loaded: %s", registry.models_loaded_flags())
     yield
 
@@ -81,6 +85,7 @@ app.include_router(crop.router, prefix=api_v1)
 app.include_router(disease.router, prefix=api_v1)
 app.include_router(predictions.router, prefix=api_v1)
 app.include_router(weather.router, prefix=api_v1)
+app.include_router(assistant.router, prefix=api_v1)
 
 
 @app.get("/", response_model=RootResponse, tags=["System"], summary="API root metadata")

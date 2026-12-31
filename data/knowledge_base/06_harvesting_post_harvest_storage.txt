@@ -1,0 +1,27 @@
+Title: Sustainable Harvesting, Drying, and Safe Post-Harvest Grain Storage
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: harvest_post_harvest
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Sustainable farming minimizes post-harvest losses during harvesting, drying, and storage through timely maturity checks and strict grain moisture control.
+
+Timely harvesting:
+- Rice (paddy) is generally harvested when around 80 percent of panicles turn straw-colored and lower grains reach the hard-dough stage (often near 20 percent harvest moisture).
+- Millets and other cereals should be harvested at full grain maturity when husk or ear color changes indicate dryness and hardness.
+- Delaying harvest raises exposure to erratic weather, lodging, birds, rodents, and insect infestation.
+
+Drying and safe storage moisture guidelines (wet basis, TNAU):
+- Excess moisture promotes mould growth, insect multiplication, heating, and discoloration; overly intense drying can crack kernels and increase milling breakage.
+- Gradual or staggered sun drying (or controlled mechanical drying) helps protect grain integrity.
+- General safe storage moisture benchmarks reported by TNAU:
+  - Raw paddy: around 14 percent moisture
+  - Parboiled rice: around 15 percent moisture
+  - Cereals (wheat, maize, sorghum, millets) and pulses: roughly 10 to 12 percent moisture
+  - Oilseeds (groundnut, mustard): roughly 7 to 9 percent moisture
+
+Safe storage hygiene and structures:
+- Thoroughly clean, repair, and sanitize bins and storage rooms before loading new grain to remove hidden residual pests.
+- Protect stored grain from floor dampness, rain seepage, and humid ambient air fluctuations; locate storage structures in cool dry areas.
+- Improved containers such as metal or aluminum bins, Pusa bins, PAU bins, domestic IGSI bins, TNAU insect-removal bins, or polythene-lined gunny bags reduce moisture exchange and pest losses.

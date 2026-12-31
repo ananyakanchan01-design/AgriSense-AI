@@ -138,11 +138,18 @@ class ModelRegistry:
         }
 
     def models_loaded_flags(self) -> dict[str, bool]:
+        rag_ready = False
+        try:
+            from backend.rag.rag_service import get_rag_service
+
+            rag_ready = get_rag_service().is_ready
+        except Exception:
+            rag_ready = False
         return {
             "disease_detection": self.disease_status.available,
             "crop_recommendation": self.crop_status.available,
             "weather_risk_rules": True,
-            "rag_assistant": False,
+            "rag_assistant": rag_ready,
         }
 
 

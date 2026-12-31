@@ -1,0 +1,25 @@
+Title: Irrigation, Dry Spell Management, and Moisture Conservation with Mulching
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: irrigation_water
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Managing irrigation efficiently during dry spells focuses on reducing direct soil evaporation, improving rainwater infiltration, and prioritizing limited water for moisture-sensitive crop stages. Between 60 and 75 percent of rainfall or soil moisture can be lost through direct surface evaporation when soil is left bare.
+
+Mulching involves covering the soil surface to preserve moisture, suppress weeds, limit erosion, and moderate soil temperature. Key benefits include:
+- Reflecting solar radiation and breaking capillary rise, reducing evaporation loss in hot dry weather.
+- Preventing surface crusting from heavy raindrops so irrigation and rainfall infiltrate rather than run off.
+- Blocking light to suppress weeds that compete with crops for limited soil moisture and nutrients.
+- Moderating extreme soil temperature swings.
+
+Common mulch types described by TNAU:
+- Organic or straw mulch: crop residues such as sorghum stalks, wheat straw, cotton stalks, grass clippings, leaves, compost, and coir waste (coir waste retains substantial water while adding organic matter).
+- Stubble mulch and conservation tillage: keeping previous crop residues on the soil surface.
+- Plastic or polyethylene mulch: used in precision or high-value horticulture to minimize surface evaporation and weeds.
+- Soil or dust mulch: shallow intercultivation to loosen the top soil layer and interrupt capillary evaporation.
+- Vertical mulching: narrow residue-filled trenches across slopes or between rows to improve infiltration and deep storage.
+
+Additional dry-spell water management strategies:
+- In-situ moisture conservation using broad beds and furrows, contour bunds, and saucer basins to retain rain inside the root zone.
+- Critical-stage irrigation: concentrate scarce water strictly at moisture-sensitive growth stages (such as flowering and grain filling) rather than spreading water thinly across all stages.

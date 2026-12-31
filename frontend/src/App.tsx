@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
+import AssistantPage from "./pages/AssistantPage";
 import CropRecommendation from "./pages/CropRecommendation";
 import Dashboard from "./pages/Dashboard";
 import DiseaseDetection from "./pages/DiseaseDetection";
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/disease-detection" element={<DiseaseDetection />} />
         <Route path="/crop-recommendation" element={<CropRecommendation />} />
         <Route path="/weather" element={<WeatherPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/prediction-history" element={<PredictionHistory />} />
         <Route path="/model-performance" element={<ModelPerformance />} />
         <Route path="/settings" element={<Settings />} />

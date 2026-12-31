@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   BarChart3,
+  BookOpenCheck,
   CloudSun,
   History,
   LayoutDashboard,
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { to: "/disease-detection", label: "Disease Detection", icon: Leaf, end: false },
   { to: "/crop-recommendation", label: "Crop Recommendation", icon: Sprout, end: false },
   { to: "/weather", label: "Weather Intelligence", icon: CloudSun, end: false },
+  { to: "/assistant", label: "AI Assistant", icon: BookOpenCheck, end: false },
   { to: "/prediction-history", label: "Prediction History", icon: History, end: false },
   { to: "/model-performance", label: "Model Performance", icon: BarChart3, end: false },
   { to: "/settings", label: "Settings", icon: Settings, end: false },
@@ -40,6 +42,10 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/weather": {
     title: "Weather Intelligence",
     subtitle: "Live Open-Meteo weather, 7-day forecast, and rule-based agricultural risk alerts",
+  },
+  "/assistant": {
+    title: "AI Farming Assistant",
+    subtitle: "Citation-backed agricultural Q&A grounded in verified extension documents (RAG)",
   },
   "/prediction-history": {
     title: "Prediction History",

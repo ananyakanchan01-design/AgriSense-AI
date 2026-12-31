@@ -1,0 +1,27 @@
+Title: Nitrogen Deficiency Symptoms, Soil Testing, and Fertilizer Application Precautions
+Publisher: Tamil Nadu Agricultural University (TNAU) Agritech Portal
+Source_URL: https://agritech.tnau.ac.in/
+Category: nutrient_management
+Access_Date: 2026-12-30
+Document_Version: web-summary-v1
+---
+Nitrogen is a mobile primary nutrient essential for vegetative growth and chlorophyll production. Common nitrogen deficiency symptoms include:
+- Yellowing (chlorosis) starting first on older leaves because nitrogen moves internally from older tissue to younger growing shoots.
+- Pale green to golden-yellow leaves that may senesce prematurely.
+- Stunted overall plant growth, thin slender stems, fewer branches or tillers, and smaller leaf area.
+
+Role of soil testing:
+- Soil testing measures baseline nutrient availability so fertilizer inputs can be tailored economically and sustainably instead of relying solely on blanket recommendations.
+- TNAU emphasizes Soil Test Crop Response (STCR) and site-specific nutrient management.
+- Collect representative composite soil samples in a zig-zag pattern during fallow periods or between crop rows (roughly 15 cm depth for shallow-rooted crops and up to 30 cm for deep-rooted crops).
+- Avoid sampling atypical spots such as dead furrows, wet depressions, field bunds, manure heaps, or areas under shade trees.
+- Tools such as the Leaf Color Chart (LCC) help adjust real-time nitrogen top-dressing in cereals alongside soil tests.
+
+General fertilizer application methods include basal incorporation during final land preparation, top-dressing standing crops across split growth stages, dilute foliar sprays when quick correction is advised, and drip fertigation for improved efficiency.
+
+Precautions before and during fertilizer application:
+- Apply nitrogen in split doses aligned with critical growth stages (for example, basal, active tillering, and panicle initiation in rice) to reduce leaching and volatilization losses.
+- Avoid foliar applications during windy weather to prevent spray drift.
+- Wear protective clothing, gloves, and masks when handling chemical fertilizers, and wash hands and face thoroughly with soap immediately afterward.
+- In flooded paddy fields, avoid continuous field-to-field water runoff immediately after top-dressing nitrogen.
+- Obtain exact fertilizer quantities strictly from a local soil test report and agricultural extension specialist rather than guessing dosages.

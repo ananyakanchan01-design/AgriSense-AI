@@ -47,6 +47,8 @@ storage/gradcam/*
 !storage/gradcam/.gitkeep
 storage/models/*
 !storage/models/.gitkeep
+storage/rag_index/*
+!storage/rag_index/.gitkeep
 *.pt
 *.pth
 *.onnx
